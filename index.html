@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es" data-density="spacious" data-theme="light" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KUBO — Un espacio para cada idea, un lugar para concentrarse</title>
+  <meta name="description" content="KUBO es la plataforma web y app móvil donde creas tus propias salas de estudio, invitas a otros usuarios, chateas en grupo y le preguntas a una IA sobre los archivos de la sala.">
+  <meta name="site-kind" content="software"><meta name="page-type" content="software">
+  <link rel="icon" type="image/png" href="assets/public/icono_app.png?v=2">
+  <link rel="apple-touch-icon" href="assets/public/logo_blanco_kubo.jpeg?v=2">
+  <script>document.documentElement.classList.add("is-loading")</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/project.tokens.css">
+  <link rel="stylesheet" href="/src/styles/styles.css">
+</head>
+<!--
+  Qué es KUBO: una plataforma donde cualquier usuario (estudie o no) crea sus propias "salas" (grupos de estudio) e invita a otros usuarios.
+  En cada sala: chat global, chats privados con una IA que responde con los archivos de la sala, y archivos que solo suben los miembros y ven todos los miembros.
+  NO es un servicio para reservar aulas o salas físicas.
+
+  Plan (software · hero split 6/6 · moment word-highlight)
+  Pantallas a 1440x900: 1 hero · 1 presentación (video) · 1 funciones · 1 herramientas · 1 cómo funciona · 1 declaración (momento) · 1 cierre+footer
+  Assets: logo_azul_kubo (logo general) · logo_blanco_kubo (icono de la app, favicon, diseño del cierre/footer) · logo_animado_kubo (cargador)
+-->
+<body id="inicio">
+  <!-- Cargador: se muestra mientras la página (o cualquier vista) está cargando -->
+  <div class="loader" role="status" aria-live="polite">
+    <video class="loader__video" src="assets/public/logo_animado_kubo.mp4?v=2" autoplay muted loop playsinline aria-hidden="true"></video>
+    <span class="visually-hidden">Cargando kubo…</span>
+  </div>
+
+  <header class="navbar" data-density="comfortable">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="wrap navbar__inner">
+      <a class="logo" href="#inicio" aria-label="kubo, ir al inicio">
+        <img class="logo__img" src="assets/public/logo_azul_kubo.svg" alt="kubo" width="1420" height="459">
+      </a>
+      <nav class="navbar__nav" aria-label="Principal">
+        <ul class="navbar__links">
+          <li><a class="link-nav" href="#funciones">Funciones</a></li>
+          <li><a class="link-nav" href="#como-funciona">Cómo funciona</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary" href="salas.html">Crear sala</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- PANTALLA 1 · HERO -->
+    <section class="section hero" data-enter aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title" class="hero__title enter" style="--i:1">Un espacio para cada idea, un lugar para concentrarse.</h1>
+          <p class="hero__lead enter" style="--i:2">Crea tu propia sala de estudio, invita a otros usuarios y estudien juntos con un chat de grupo y una IA que responde con los archivos de la sala.</p>
+          <div class="actions enter" style="--i:3">
+            <a class="btn btn--primary" href="salas.html">Crear una sala<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn--secondary" href="#como-funciona">Ver cómo funciona</a>
+          </div>
+        </div>
+
+        <div class="stage">
+        <img class="mascot enter" style="--i:4" src="assets/public/kubo_saludando_inclinado.svg" alt="" width="1112" height="1340">
+        <div class="preview preview--live enter enter--media" style="--i:2" role="img"
+             aria-label="Simulación de una sala de estudio en KUBO: llega un archivo al chat global, el usuario le pregunta a la IA y esta responde citando el archivo de la sala.">
+          <iframe class="preview__frame" src="sala.html?sala=calculo-ii&amp;demo=1&amp;v=3" title="Sala de estudio de KUBO en funcionamiento" tabindex="-1" aria-hidden="true" inert></iframe>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2 · LA SALA: chat, archivos e IA, cada uno con su pieza real de la app -->
+    <section id="funciones" class="section hs" aria-labelledby="funciones-title">
+      <div class="hs__pin">
+        <div class="wrap hs__head">
+          <header class="section-head">
+            <h2 id="funciones-title" class="heading-display">Tu sala</h2>
+            <p class="lead">Un grupo de estudio con tres cosas a la mano: conversar, compartir archivos y preguntarle a una IA que los ha leído.</p>
+          </header>
+        </div>
+        <div class="hs__viewport wrap">
+          <div class="hs__track">
+            <article class="feature">
+              <div class="feature__text">
+                <h3 class="feature__title">Un chat para todo el grupo</h3>
+                <p>Cada sala tiene un chat global que ven y escriben todos sus miembros. Menciona con @, reacciona y fija lo que importa.</p>
+              </div>
+              <div class="feature__ui demo-panel" aria-hidden="true">
+                <ul class="messages">
+                  <li class="message">
+                    <span class="avatar avatar--b">DM</span>
+                    <div class="message__body">
+                      <p class="message__meta"><span class="message__author">Diego</span><span class="message__time">15:38</span></p>
+                      <p>Subí mis apuntes de integrales para que los tengamos todos.</p>
+                      <p class="file"><i class="ph ph-file-pdf"></i><span class="file__text"><span class="file__name">Integrales_por_partes.pdf</span><span class="file__meta">Subido por Diego · visible para la sala</span></span></p>
+                    </div>
+                  </li>
+                  <li class="message">
+                    <span class="avatar avatar--c">SL</span>
+                    <div class="message__body">
+                      <p class="message__meta"><span class="message__author">Sofía</span><span class="message__time">15:41</span></p>
+                      <p><span data-type>Gracias. ¿Repasamos a las 5?</span></p>
+                    </div>
+                  </li>
+                  <li class="message">
+                    <span class="avatar avatar--a">VR</span>
+                    <div class="message__body">
+                      <p class="message__meta"><span class="message__author">Valeria</span><span class="message__time">15:42</span></p>
+                      <p><span data-type>Dale. Yo llevo la guía del parcial.</span></p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="feature feature--flip">
+              <div class="feature__text">
+                <h3 class="feature__title">Archivos que solo suben los miembros</h3>
+                <p>Apuntes, guías y presentaciones viven en la sala. Los miembros los suben y todos los ven; quien no fue invitado no entra.</p>
+              </div>
+              <div class="feature__ui demo-panel" aria-hidden="true">
+                <ul class="rows-plain">
+                  <li class="frow"><i class="ph ph-file-pdf"></i><span class="frow__text"><span class="frow__name">Integrales_por_partes.pdf</span><span class="frow__meta">Diego · hoy</span></span></li>
+                  <li class="frow"><i class="ph ph-file-text"></i><span class="frow__text"><span class="frow__name">Guía_del_parcial.docx</span><span class="frow__meta">Valeria · ayer</span></span></li>
+                  <li class="frow"><i class="ph ph-file-pdf"></i><span class="frow__text"><span class="frow__name">Series_de_potencias.pdf</span><span class="frow__meta">Sofía · lunes</span></span></li>
+                  <li class="frow"><i class="ph ph-file-pdf"></i><span class="frow__text"><span class="frow__name">Resumen_unidad_2.pdf</span><span class="frow__meta">Tú · ahora</span></span></li>
+                </ul>
+                <p class="demo-panel__note"><i class="ph ph-lock-simple"></i>Solo los 4 miembros de la sala</p>
+              </div>
+            </article>
+
+            <article class="feature">
+              <div class="feature__text">
+                <h3 class="feature__title">Una IA que cita de dónde sale cada respuesta</h3>
+                <p>Cada miembro tiene su propio chat con la IA, que nadie más ve. Responde con lo que dicen los archivos de la sala y te lleva a la página exacta.</p>
+              </div>
+              <div class="feature__ui demo-panel" aria-hidden="true">
+                <div class="qa">
+                  <p class="qa__question"><span data-type>¿Cuándo conviene usar integración por partes?</span></p>
+                  <div class="qa__answer">
+                    <p><span data-type>Cuando el integrando es un producto de funciones, como x·eˣ. Elige u de modo que su derivada simplifique la integral.</span></p>
+                    <p class="cite"><i class="ph ph-file-pdf"></i>Integrales_por_partes.pdf · p. 4</p>
+                  </div>
+                </div>
+                <p class="demo-panel__note"><i class="ph ph-lock-simple"></i>Este chat solo lo ves tú</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3 · CÓMO FUNCIONA -->
+    <section id="como-funciona" class="section section--center" aria-labelledby="pasos-title">
+      <div class="flow__pin">
+      <div class="wrap section__inner">
+        <header class="section-head">
+          <h2 id="pasos-title" class="heading-display">Cómo funciona</h2>
+          <p class="lead">Igual de simple si estudias solo, con tu grupo o con tu equipo de trabajo.</p>
+        </header>
+        <ol class="flow">
+          <li class="flow__step">
+            <span class="flow__fill" aria-hidden="true"></span>
+            <span class="flow__number" aria-hidden="true">01</span>
+            <h3 class="feature__title">Crea tu sala</h3>
+            <p>Ponle nombre: una por materia, por parcial o por proyecto.</p>
+            <div class="demo-panel flow__ui flow__demo" aria-hidden="true">
+              <div class="field">
+                <span class="flow__label">Nombre de la sala</span>
+                <p class="input flow__input"><span data-type>Cálculo II</span><span class="flow__caret" data-d="caret"></span></p>
+              </div>
+              <span class="btn btn--primary flow__btn" data-d="btn">Crear sala</span>
+              <p class="visual__row visual__row--selected" data-d="room"><i class="ph ph-users-three"></i><span class="visual__name">Cálculo II</span><span class="badge badge--success">Creada</span></p>
+            </div>
+          </li>
+          <li class="flow__step">
+            <span class="flow__fill" aria-hidden="true"></span>
+            <span class="flow__number" aria-hidden="true">02</span>
+            <h3 class="feature__title">Invita a tu grupo</h3>
+            <p>Quien acepta la invitación es miembro: chatea, sube archivos y usa la IA.</p>
+            <div class="demo-panel flow__ui flow__demo" aria-hidden="true">
+              <p class="visual__row visual__row--selected" data-d="link"><i class="ph ph-link"></i><span class="visual__name">kubo.app/x7k2</span><span class="btn btn--secondary flow__copy" data-d="copy">Copiar</span></p>
+              <p class="visual__row" data-d="m"><span class="avatar avatar--sm avatar--a">VR</span><span class="visual__name">Valeria</span><span class="badge badge--success">Se unió</span></p>
+              <p class="visual__row" data-d="m"><span class="avatar avatar--sm avatar--b">DM</span><span class="visual__name">Diego</span><span class="badge badge--success">Se unió</span></p>
+              <p class="visual__row" data-d="m"><span class="avatar avatar--sm avatar--c">SL</span><span class="visual__name">Sofía</span><span class="badge badge--success">Se unió</span></p>
+            </div>
+          </li>
+          <li class="flow__step">
+            <span class="flow__fill" aria-hidden="true"></span>
+            <span class="flow__number" aria-hidden="true">03</span>
+            <h3 class="feature__title">Sube archivos y pregunta</h3>
+            <p>Cada quien le pregunta a la IA en privado y recibe la respuesta con su fuente.</p>
+            <div class="demo-panel flow__ui flow__demo" aria-hidden="true">
+              <div class="flow__file" data-d="file">
+                <p class="visual__row visual__row--selected"><i class="ph ph-file-pdf"></i><span class="visual__name">Tema_3.pdf</span><span class="visual__meta" data-d="pct">Listo</span></p>
+                <span class="upload__bar" style="--progress:100%"><span data-d="bar"></span></span>
+              </div>
+              <div class="qa">
+                <p class="qa__question" data-d="q"><span data-type>¿Qué dice el capítulo 3?</span></p>
+                <div class="qa__answer" data-d="a">
+                  <p><span data-type>Define la integral por partes.</span></p>
+                  <p class="cite" data-d="cite"><i class="ph ph-file-pdf"></i>Tema_3.pdf · p. 14</p>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4 · DECLARACIÓN (GSAP: el texto se ilumina con el scroll) -->
+    <section class="section section--fill st" aria-label="Por qué kubo">
+      <div class="st__pin">
+        <div class="wrap statement">
+          <div class="statement__copy">
+          <p class="mo-wh__text">Estudiar en grupo funciona cuando todos comparten el mismo lugar: la sala, el chat y los archivos que cada miembro sube, listos para preguntarle a la IA. Eso es <strong class="st__logo"><img src="assets/public/logo_azul_kubo.svg" alt="kubo" width="1420" height="459"></strong>.</p>
+          <ul class="facts">
+            <li class="fact"><i class="ph ph-users-three" aria-hidden="true"></i>Salas creadas por ti</li>
+            <li class="fact"><i class="ph ph-file-text" aria-hidden="true"></i>IA que responde con tus archivos</li>
+            <li class="fact"><i class="ph ph-devices" aria-hidden="true"></i>En la web y en tu móvil</li>
+          </ul>
+          </div>
+          <div class="statement__art st__figure" aria-hidden="true">
+              <img class="st__body" src="assets/public/kubo_documento_cuerpo.svg?v=2" alt="" width="1366" height="1396">
+              <img class="st__hand" src="assets/public/kubo_mano.svg" alt="" width="300" height="330">
+            </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CIERRE + FOOTER (una sola pantalla) -->
+  <footer id="empezar" class="closing" data-density="comfortable" aria-labelledby="cta-title">
+    <div class="wrap closing__grid">
+      <div class="closing__top">
+        <div class="closing__cta">
+          <h2 id="cta-title" class="heading-display heading-display--xl">Crea tu sala</h2>
+          <p class="lead closing__lead">Empieza tu primera sala de estudio, invita a tu grupo y sube los archivos que quieras repasar con la IA.</p>
+          <div class="actions">
+            <a class="btn btn--inverse" href="salas.html">Crear una sala<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn btn--outline-brand" href="#como-funciona"><i class="ph ph-play-circle" aria-hidden="true"></i>Ver cómo funciona</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="closing__foot">
+        <div class="closing__brand">
+          <a class="app-icon" href="#inicio" aria-label="kubo, ir al inicio"><img src="assets/public/logo_blanco_kubo.jpeg?v=2" alt="" width="512" height="512"></a>
+          <p class="closing__note">Un espacio para cada idea, un lugar para concentrarse.</p>
+        </div>
+
+        <nav class="closing__cols" aria-label="Pie de página">
+          <section class="closing__col" aria-labelledby="f-producto">
+            <h3 id="f-producto" class="closing__col-title">Producto</h3>
+            <ul class="closing__links">
+              <li><a class="link-nav link-nav--on-brand" href="#funciones">Funciones</a></li>
+              <li><a class="link-nav link-nav--on-brand" href="#como-funciona">Cómo funciona</a></li>
+              <li><a class="link-nav link-nav--on-brand" href="salas.html">Mis salas</a></li>
+              <li><a class="link-nav link-nav--on-brand" href="salas.html">Crear una sala</a></li>
+            </ul>
+          </section>
+          <section class="closing__col" aria-labelledby="f-recursos">
+            <h3 id="f-recursos" class="closing__col-title">Recursos</h3>
+            <ul class="closing__links">
+              <li><a class="link-nav link-nav--on-brand" href="#" data-soon="El centro de ayuda estará disponible pronto.">Centro de ayuda</a></li>
+              <li><a class="link-nav link-nav--on-brand" href="#" data-soon="La guía de inicio estará disponible pronto.">Guía de inicio</a></li>
+              <li><a class="link-nav link-nav--on-brand" href="#" data-soon="Las novedades estarán disponibles pronto.">Novedades</a></li>
+            </ul>
+          </section>
+          <section class="closing__col" aria-labelledby="f-empresa">
+            <h3 id="f-empresa" class="closing__col-title">Empresa</h3>
+            <ul class="closing__links">
+              <li><a class="link-nav link-nav--on-brand" href="#" data-soon="La página Acerca de kubo estará disponible pronto.">Acerca de kubo</a></li>
+              <li><a class="link-nav link-nav--on-brand" href="mailto:soporte@kubo.example">Contacto</a></li>
+              <li><a class="link-nav link-nav--on-brand" href="mailto:soporte@kubo.example?subject=Soporte">Soporte</a></li>
+            </ul>
+          </section>
+          <section class="closing__col" aria-labelledby="f-legal">
+            <h3 id="f-legal" class="closing__col-title">Legal</h3>
+            <ul class="closing__links">
+              <li><a class="link-nav link-nav--on-brand" href="#" data-soon="Los términos de uso estarán disponibles pronto.">Términos de uso</a></li>
+              <li><a class="link-nav link-nav--on-brand" href="#" data-soon="La política de privacidad estará disponible pronto.">Política de privacidad</a></li>
+              <li><a class="link-nav link-nav--on-brand" href="#" data-soon="La política de cookies estará disponible pronto.">Política de cookies</a></li>
+              <li><a class="link-nav link-nav--on-brand" href="#" data-soon="El aviso legal estará disponible pronto.">Aviso legal</a></li>
+            </ul>
+          </section>
+        </nav>
+
+        <div class="closing__bar">
+          <p class="closing__legal">© 2026 KUBO. Todos los derechos reservados.</p>
+          <p class="closing__legal">Las respuestas de la IA pueden contener errores: compruébalas siempre con los archivos de la sala.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      function done() { root.classList.remove("is-loading"); }
+      if (document.readyState === "complete") done();
+      else { addEventListener("load", done); setTimeout(done, 5000); }
+    })();
+  </script>
+  <script src="assets/vendor/gsap/gsap.min.js" defer></script>
+  <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="assets/horizontal.js?v=6" defer></script>
+  <script src="assets/flow.js?v=9" defer></script>
+  <script src="assets/landing.js?v=7" defer></script>
+  <script src="assets/statement.js?v=11" defer></script>
+</body>
+</html>

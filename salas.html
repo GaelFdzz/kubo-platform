@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es" data-density="spacious" data-theme="light" data-type="software" data-surface="app">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis salas — KUBO</title>
+  <meta name="description" content="Tus salas de estudio en KUBO: abre una sala, crea una nueva y responde a las invitaciones de otros usuarios.">
+  <link rel="icon" type="image/png" href="assets/public/icono_app.png?v=2">
+  <link rel="apple-touch-icon" href="assets/public/logo_blanco_kubo.jpeg?v=2">
+  <script>document.documentElement.classList.add("is-loading")</script>
+  <script>try{if(localStorage.getItem("kubo:theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/project.tokens.css">
+  <link rel="stylesheet" href="/src/styles/styles.css">
+</head>
+<!--
+  Página "Mis salas" (panel del usuario). Maqueta estática: los datos son de ejemplo.
+  Una sala es un grupo de estudio creado por un usuario. Dentro: chat global, chats privados con la IA
+  (responde con los archivos de la sala) y archivos que solo suben los miembros y ven todos los miembros.
+-->
+<body id="inicio">
+  <div class="loader" role="status" aria-live="polite">
+    <video class="loader__video" src="assets/public/logo_animado_kubo.mp4?v=2" autoplay muted loop playsinline aria-hidden="true"></video>
+    <span class="visually-hidden">Cargando tus salas…</span>
+  </div>
+
+  <header class="navbar" data-density="comfortable">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="wrap navbar__inner">
+      <a class="logo" href="index.html" aria-label="kubo, ir a la página principal">
+        <img class="logo__img" src="assets/public/logo_azul_kubo.svg" alt="kubo" width="1420" height="459">
+      </a>
+      <div class="navbar__user">
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar a modo oscuro"><i class="ph ph-moon" aria-hidden="true"></i></button>
+        <button class="btn btn--primary" type="button" data-action="create">Crear sala<i class="ph ph-plus" aria-hidden="true"></i></button>
+        <button class="avatar-btn" type="button" data-action="profile" data-profile-label aria-label="Tu perfil: Valeria"><span class="avatar avatar--a" data-profile-ini aria-hidden="true">VR</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="section section--page" aria-labelledby="salas-title">
+      <div class="wrap page">
+
+        <header class="page-head">
+          <div class="page-head__text">
+            <h1 id="salas-title" class="heading-display">Mis salas</h1>
+          </div>
+          <div class="search">
+            <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+            <input class="input search__input" id="rooms-search" type="search" placeholder="Buscar sala..." aria-label="Buscar sala" autocomplete="off">
+          </div>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Filtrar salas">
+          <button class="tab" type="button" role="tab" id="tab-all" data-filter="all" aria-selected="true" aria-controls="rooms-panel">Todas<span class="tab__count" id="cnt-all"></span></button>
+          <button class="tab" type="button" role="tab" id="tab-unread" data-filter="unread" aria-selected="false" aria-controls="rooms-panel" tabindex="-1">Sin leer<span class="tab__count" id="cnt-unread"></span><span class="tab__dot" id="dot-unread" hidden></span></button>
+          <button class="tab" type="button" role="tab" id="tab-mine" data-filter="mine" aria-selected="false" aria-controls="rooms-panel" tabindex="-1">Creadas por ti</button>
+          <button class="tab" type="button" role="tab" id="tab-invites" data-filter="invites" aria-selected="false" aria-controls="rooms-panel" tabindex="-1">Invitaciones<span class="tab__count" id="cnt-invites"></span><span class="tab__dot" id="dot-invites" hidden></span></button>
+        </div>
+
+        <div class="room-panel" id="rooms-panel" role="tabpanel" aria-labelledby="tab-all">
+          <section class="invstrip" id="invitaciones" aria-label="Invitaciones pendientes" hidden>
+            <ul class="invites" id="invites"></ul>
+            <p class="invstrip__more" id="inv-more" hidden><button class="link-nav" type="button" data-go="invites" id="inv-more-btn"></button></p>
+          </section>
+
+          <ul class="rooms" id="rooms"></ul>
+
+          <p class="empty-note" id="rooms-none" hidden></p>
+
+          <section class="empty" id="rooms-empty" aria-labelledby="empty-title" hidden>
+            <img class="empty__art" src="assets/public/kubo_mirando_camara.svg" alt="" width="890" height="1165">
+            <h2 id="empty-title" class="heading-section">Aún no tienes salas</h2>
+            <p>Crea la primera, invita a tu grupo y empiecen a estudiar juntos.</p>
+            <button class="btn btn--secondary" type="button" data-action="create">Crear sala<i class="ph ph-plus" aria-hidden="true"></i></button>
+          </section>
+        </div>
+
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-foot" data-density="comfortable">
+    <div class="wrap page-foot__inner">
+      <a class="app-icon" href="index.html" aria-label="kubo, ir a la página principal"><img src="assets/public/logo_blanco_kubo.jpeg?v=2" alt="" width="512" height="512"></a>
+      <p class="page-foot__legal">© 2026 KUBO. Todos los derechos reservados.</p>
+      <button class="btn btn--secondary" type="button" data-action="reset-all">Restablecer demo</button>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="dlg-create" aria-labelledby="dlg-create-title">
+    <form method="dialog" class="dialog__form" id="form-create">
+      <h2 id="dlg-create-title" class="heading-section">Crear una sala</h2>
+      <p class="ai-intro">Una sala es tu grupo de estudio. Después podrás invitar a otros usuarios.</p>
+      <div class="field">
+        <label for="room-name">Nombre de la sala</label>
+        <input class="input" id="room-name" name="nombre" type="text" required maxlength="40" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="room-desc">Descripción (opcional)</label>
+        <input class="input" id="room-desc" name="descripcion" type="text" maxlength="80" autocomplete="off">
+      </div>
+      <div class="actions">
+        <button class="btn btn--primary" type="submit" value="crear">Crear sala</button>
+        <button class="btn btn--secondary" type="button" data-close>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="dialog" id="dlg-profile" aria-labelledby="dlg-profile-title">
+    <form method="dialog" class="dialog__form" id="form-profile">
+      <h2 id="dlg-profile-title" class="heading-section">Tu perfil</h2>
+      <div class="field">
+        <label for="prof-name">Nombre</label>
+        <input class="input" id="prof-name" type="text" maxlength="24" required autocomplete="off">
+      </div>
+      <fieldset class="field swatches">
+        <legend>Color del avatar</legend>
+        <label class="swatch"><input class="visually-hidden" type="radio" name="prof-color" value="a"><span class="avatar avatar--a" data-swatch-ini>VR</span><span class="visually-hidden">Azul</span></label>
+        <label class="swatch"><input class="visually-hidden" type="radio" name="prof-color" value="b"><span class="avatar avatar--b" data-swatch-ini>VR</span><span class="visually-hidden">Gris</span></label>
+        <label class="swatch"><input class="visually-hidden" type="radio" name="prof-color" value="c"><span class="avatar avatar--c" data-swatch-ini>VR</span><span class="visually-hidden">Ámbar</span></label>
+      </fieldset>
+      <div class="field">
+        <label for="prof-theme">Tema</label>
+        <select class="input" id="prof-theme"><option value="light">Claro</option><option value="dark">Oscuro</option></select>
+      </div>
+      <label class="check"><input type="checkbox" id="prof-notify"><span>Avisos de mensajes nuevos</span></label>
+      <div class="actions">
+        <button class="btn btn--primary" type="submit">Guardar</button>
+        <button class="btn btn--secondary" type="button" data-close>Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+
+  <script type="module" src="/src/entries/salas.js"></script>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      function done() { root.classList.remove("is-loading"); }
+      if (document.readyState === "complete") done();
+      else { addEventListener("load", done); setTimeout(done, 5000); }
+    })();
+  </script>
+</body>
+</html>

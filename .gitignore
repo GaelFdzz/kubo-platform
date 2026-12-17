@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+film/node_modules/
+film/out/frames/
+film/out/shots/
+film/out/audio.wav
+.taste-skill/
+.impeccable/
+.claude/
+film/

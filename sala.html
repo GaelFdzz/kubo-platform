@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es" data-density="spacious" data-theme="light" data-type="software" data-surface="app">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cálculo II — Sala de estudio · KUBO</title>
+  <meta name="description" content="Sala de estudio en KUBO: chat global con los miembros, chat privado con la IA y los archivos que suben los miembros de la sala.">
+  <link rel="icon" type="image/png" href="assets/public/icono_app.png?v=2">
+  <link rel="apple-touch-icon" href="assets/public/logo_blanco_kubo.jpeg?v=2">
+  <script>document.documentElement.classList.add("is-loading")</script>
+  <script>try{if(!/[?&]demo/.test(location.search)&&localStorage.getItem("kubo:theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/project.tokens.css">
+  <link rel="stylesheet" href="/src/styles/styles.css">
+</head>
+<!--
+  Sala de estudio (pantalla principal del producto). Maqueta estática: los datos son de ejemplo.
+  Reglas del producto que muestra esta pantalla:
+  - La sala la crea un usuario, que invita a otros usuarios.
+  - Chat global: lo ven y escriben todos los miembros.
+  - Chat privado con la IA: cada miembro tiene el suyo; la IA responde con los archivos de la sala.
+  - Solo los miembros de la sala suben archivos; los archivos los ven todos los miembros.
+-->
+<body id="inicio">
+  <div class="loader" role="status" aria-live="polite">
+    <video class="loader__video" src="assets/public/logo_animado_kubo.mp4?v=2" autoplay muted loop playsinline aria-hidden="true"></video>
+    <span class="visually-hidden">Cargando la sala…</span>
+  </div>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="shell" data-rail="open" data-ai="open">
+
+    <!-- Barra superior única: logo, plegar barra lateral, ruta, miembros, invitar y IA -->
+    <header class="topbar">
+      <a class="logo" href="index.html" aria-label="kubo, ir a la página principal"><img class="logo__img" src="assets/public/logo_azul_kubo.svg" alt="kubo" width="1420" height="459"></a>
+      <span class="topbar__spacer"></span>
+      <button class="avatars avatars--stack avatars--btn" type="button" id="member-stack" data-action="details" aria-haspopup="dialog" aria-label="Miembros de la sala" title="Ver los miembros"></button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar a modo oscuro"><i class="ph ph-moon" aria-hidden="true"></i></button>
+      <button class="btn btn--primary" type="button" data-action="invite">Invitar<i class="ph ph-user-plus" aria-hidden="true"></i></button>
+      <button class="btn btn--secondary ai-toggle" type="button" data-toggle="ai" aria-pressed="true" aria-controls="ia-panel" aria-label="Cerrar el chat con la IA"><i class="ph ph-sparkle" aria-hidden="true"></i>IA</button>
+    </header>
+
+    <!-- Barra lateral: datos de la sala; se contrae a solo iconos -->
+    <aside class="sidebar" id="rail-panel" aria-label="Datos de la sala">
+      <div class="sidebar__body">
+        <div class="room-head">
+          <div class="room-head__tools"><button class="icon-btn icon-btn--sm side-toggle" type="button" data-toggle="rail" aria-expanded="true" aria-controls="rail-panel" aria-label="Contraer la barra lateral"><i class="ph ph-sidebar-simple" aria-hidden="true"></i></button></div>
+          <div class="room-head__row">
+            <h1 class="room-head__title only-open" data-room-name>Cálculo II</h1>
+            <details class="menu">
+              <summary class="icon-btn icon-btn--sm icon-btn--dot" aria-label="Opciones de la sala"><i class="ph ph-gear-six" aria-hidden="true"></i><span class="icon-btn__dot" id="settings-dot" hidden></span></summary>
+              <ul class="menu__list">
+                <li data-admin hidden><a class="menu__item" href="#" data-action="settings" id="menu-settings"><i class="ph ph-gear-six" aria-hidden="true"></i><span id="menu-settings-label">Ajustes de la sala</span></a></li>
+                <li><a class="menu__item" href="#" data-action="details"><i class="ph ph-info" aria-hidden="true"></i>Detalles de la sala</a></li>
+                <li><a class="menu__item" href="#" data-action="guide"><i class="ph ph-compass" aria-hidden="true"></i>Ver guía de inicio</a></li>
+                <li><a class="menu__item" href="#" data-action="search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i>Buscar en la sala</a></li>
+                <li><a class="menu__item" href="#" data-action="shortcuts"><i class="ph ph-keyboard" aria-hidden="true"></i>Atajos de teclado</a></li>
+                <li><a class="menu__item" href="#" data-action="reset"><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>Restablecer demo</a></li>
+                <li class="menu__sep" role="separator"></li>
+                <li><a class="menu__item menu__item--danger" href="#" data-action="leave"><i class="ph ph-sign-out" aria-hidden="true"></i>Salir de la sala</a></li>
+              </ul>
+            </details>
+          </div>
+          <p class="room-head__meta only-open" id="room-meta">Integrales, series y repaso del parcial.</p>
+        </div>
+
+        <div class="rail__group" id="archivos">
+          <ul class="rows only-closed"><li><a class="row" href="#archivos" data-open="rail" aria-label="Archivos de la sala"><i class="ph ph-folder-simple" aria-hidden="true"></i></a></li></ul>
+          <div class="fold-wrap only-open">
+            <details class="fold" open>
+              <summary class="fold__head overline"><span>Archivos · <span id="files-count">8</span></span><i class="ph ph-caret-down" aria-hidden="true"></i></summary>
+              <div class="rail__group fold__body">
+                <ul class="rows" id="files">
+                  <li class="row"><i class="ph ph-file-pdf" aria-hidden="true"></i><span class="row__name">Integrales_por_partes.pdf</span></li>
+                  <li class="row"><i class="ph ph-file-text" aria-hidden="true"></i><span class="row__name">Guia_parcial.docx</span></li>
+                  <li class="row"><i class="ph ph-file-pdf" aria-hidden="true"></i><span class="row__name">Series_y_convergencia.pdf</span></li>
+                  <li class="row"><i class="ph ph-file-text" aria-hidden="true"></i><span class="row__name">Apuntes_semana_3.docx</span></li>
+                </ul>
+                <a class="more" id="files-more" href="#" aria-haspopup="dialog"><span id="files-more-label">Ver todos (8)</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+              </div>
+            </details>
+            <button class="icon-btn icon-btn--sm fold__add" type="button" data-action="upload" aria-label="Subir archivo"><i class="ph ph-plus" aria-hidden="true"></i></button>
+            <input class="visually-hidden" id="file-input" type="file" tabindex="-1" aria-hidden="true">
+          </div>
+        </div>
+
+        <div class="rail__group" id="miembros">
+          <ul class="rows only-closed"><li><a class="row" href="#miembros" data-open="rail" aria-label="Miembros de la sala"><i class="ph ph-users" aria-hidden="true"></i></a></li></ul>
+          <details class="fold only-open" open>
+            <summary class="fold__head overline"><span>Miembros · <span id="members-count">4</span><span id="members-pending"></span></span><i class="ph ph-caret-down" aria-hidden="true"></i></summary>
+            <div class="rail__group fold__body">
+              <ul class="rows" id="members">
+                <li class="row" data-member="VR"><span class="avatar-wrap"><span class="avatar avatar--sm avatar--a" aria-hidden="true">VR</span><i class="presence presence--on" aria-hidden="true"></i></span><span class="row__name">Valeria (tú)</span><span class="row__tag">Creadora</span><span class="visually-hidden" data-sr>En línea</span></li>
+                <li class="row" data-member="DM"><span class="avatar-wrap"><span class="avatar avatar--sm avatar--b" aria-hidden="true">DM</span><i class="presence presence--on" aria-hidden="true"></i></span><span class="row__name">Diego</span><span class="visually-hidden" data-sr>En línea</span></li>
+                <li class="row" data-member="SL"><span class="avatar-wrap"><span class="avatar avatar--sm avatar--c" aria-hidden="true">SL</span><i class="presence presence--on" aria-hidden="true"></i></span><span class="row__name">Sofía</span><span class="visually-hidden" data-sr>En línea</span></li>
+                <li class="row" data-member="AL"><span class="avatar-wrap"><span class="avatar avatar--sm avatar--a" aria-hidden="true">AL</span><i class="presence" aria-hidden="true"></i></span><span class="row__name">Ana</span><span class="row__tag row__tag--muted" data-status aria-hidden="true">Desconectada</span><span class="visually-hidden" data-sr>Desconectada</span></li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="sidebar__foot">
+        <a class="profile" href="#" data-action="profile" data-profile-label aria-label="Tu perfil: Valeria">
+          <span class="avatar avatar--a" data-profile-ini aria-hidden="true">VR</span>
+          <span class="profile__text only-open">
+            <span class="profile__name" data-profile-name>Valeria</span>
+          </span>
+          <i class="ph ph-gear-six only-open" aria-hidden="true"></i>
+        </a>
+        <a class="side-back only-open" href="salas.html"><i class="ph ph-arrow-left" aria-hidden="true"></i>Mis salas</a>
+        <ul class="rows only-closed"><li><a class="row" href="salas.html" aria-label="Mis salas"><i class="ph ph-arrow-left" aria-hidden="true"></i></a></li></ul>
+      </div>
+    </aside>
+
+    <main id="contenido" class="work">
+      <!-- Chat global -->
+      <section class="chat" aria-labelledby="chat-title">
+        <header class="pane__head">
+          <div class="pane__heading">
+            <h2 id="chat-title" class="pane__title">Chat global</h2>
+            <p class="pane__sub online"><i class="presence presence--on presence--static" aria-hidden="true"></i><span><span id="online-count">3</span> en línea</span></p>
+          </div>
+        </header>
+        <div class="pane__body chat__body">
+          <div class="pinned" id="pinned" hidden></div>
+          <section class="guide" id="guide" aria-labelledby="guide-title" hidden></section>
+          <ul class="messages" id="messages">
+            <li class="message">
+              <span class="avatar avatar--b" aria-hidden="true">DM</span>
+              <div class="message__body">
+                <p class="message__meta"><span class="message__author">Diego</span><span class="message__time">15:38</span></p>
+                <p>Subí mis apuntes de integrales a la sala para que los tengamos todos.</p>
+                <p class="file"><i class="ph ph-file-pdf" aria-hidden="true"></i><span class="file__text"><span class="file__name">Integrales_por_partes.pdf</span><span class="file__meta">Subido por Diego · visible para la sala</span></span></p>
+              </div>
+            </li>
+            <li class="message">
+              <span class="avatar avatar--c" aria-hidden="true">SL</span>
+              <div class="message__body">
+                <p class="message__meta"><span class="message__author">Sofía</span><span class="message__time">15:41</span></p>
+                <p>Gracias. ¿Alguien revisó el ejercicio 4?</p>
+              </div>
+            </li>
+            <li class="message">
+              <span class="avatar avatar--a" aria-hidden="true">VR</span>
+              <div class="message__body">
+                <p class="message__meta"><span class="message__author">Tú</span><span class="message__time">15:42</span></p>
+                <p>Lo voy a consultar con la IA y les cuento. Subo la guía del parcial en un rato.</p>
+              </div>
+            </li>
+            <li class="message">
+              <span class="avatar avatar--b" aria-hidden="true">DM</span>
+              <div class="message__body">
+                <p class="message__meta"><span class="message__author">Diego</span><span class="message__time">15:44</span></p>
+                <p>Perfecto, y repasamos a las 5.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <p class="notice" id="archived" role="status" hidden><i class="ph ph-archive" aria-hidden="true"></i><span>Sala archivada: solo lectura. El dueño puede reactivarla desde Ajustes.</span></p>
+        <div class="chat__compose-wrap">
+          <ul class="mentions" id="mentions" role="listbox" aria-label="Menciones" hidden></ul>
+          <p class="ctx reply" id="reply" hidden><i class="ph ph-arrow-bend-up-left" aria-hidden="true"></i><span>Respondiendo a <strong id="reply-name"></strong>: <span id="reply-text"></span></span><button class="icon-btn icon-btn--sm" type="button" id="reply-clear" aria-label="Cancelar la respuesta"><i class="ph ph-x" aria-hidden="true"></i></button></p>
+          <form class="composer" id="form-chat">
+            <button class="composer__attach" type="button" data-action="upload" aria-label="Adjuntar un archivo a la sala"><i class="ph ph-paperclip" aria-hidden="true"></i></button>
+            <button class="composer__attach" type="button" data-action="poll" aria-label="Crear una encuesta" aria-haspopup="dialog"><i class="ph ph-chart-bar-horizontal" aria-hidden="true"></i></button>
+            <input class="composer__input" id="chat-input" name="mensaje" type="text" placeholder="Escribe en el chat global" aria-label="Mensaje para el chat global" autocomplete="off">
+            <button class="composer__send" type="submit" aria-label="Enviar mensaje"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></button>
+          </form>
+          <p class="typing" id="typing" role="status" aria-live="polite" hidden><span class="typing__dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="typing-text"></span></p>
+        </div>
+      </section>
+
+      <!-- Asistente IA (privado) -->
+      <section class="ai" id="ia-panel" aria-labelledby="ia-title">
+        <header class="pane__head">
+          <div class="pane__heading">
+            <h2 id="ia-title" class="pane__title">Asistente IA<i class="ph ph-lock-simple" aria-hidden="true"></i><span class="visually-hidden"> (privado)</span></h2>
+            <p class="pane__sub">Usa los <span id="ai-files-count">8</span> archivos de la sala</p>
+          </div>
+          <button class="icon-btn icon-btn--sm" type="button" data-toggle="ai" aria-controls="ia-panel" aria-label="Cerrar el chat con la IA"><i class="ph ph-x" aria-hidden="true"></i></button>
+        </header>
+        <div class="pane__body">
+          <p class="ai-intro" id="ai-intro">Pregunta lo que quieras: la IA responde con los archivos de la sala y te dice de dónde salió cada dato.</p>
+          <div class="thread" id="thread">
+          <div class="qa">
+            <p class="qa__question">¿Cuándo conviene usar integración por partes?</p>
+            <div class="qa__answer">
+              <p>Cuando el integrando es un producto de funciones, como x·eˣ. Elige u de modo que su derivada simplifique la integral.</p>
+              <p class="cite"><i class="ph ph-file-pdf" aria-hidden="true"></i>Integrales_por_partes.pdf · p. 4</p>
+            </div>
+          </div>
+          <div class="qa">
+            <p class="qa__question">¿Cómo resuelvo el ejercicio 4?</p>
+            <div class="qa__answer">
+              <p>Toma u = ln x y dv = x dx. Entonces du = dx/x y v = x²/2, y la integral queda reducida a una potencia.</p>
+              <p class="cite"><i class="ph ph-file-pdf" aria-hidden="true"></i>Integrales_por_partes.pdf · p. 7</p>
+            </div>
+          </div>
+          </div>
+        </div>
+        <footer class="pane__foot">
+          <p class="ctx" id="ctx" hidden><i class="ph ph-file-text" aria-hidden="true"></i><span>Preguntando sobre <strong id="ctx-name"></strong></span><button class="icon-btn icon-btn--sm" type="button" id="ctx-clear" aria-label="Quitar el archivo y preguntar sobre toda la sala"><i class="ph ph-x" aria-hidden="true"></i></button></p>
+          <div class="ai-tools" role="group" aria-label="Herramientas de la IA">
+            <button class="chip" type="button" id="sum-btn" title="Resumir la sala"><i class="ph ph-list-bullets" aria-hidden="true"></i>Resumir</button>
+            <button class="chip" type="button" id="src-btn" aria-haspopup="dialog"><i class="ph ph-files" aria-hidden="true"></i><span id="src-label">Fuentes</span></button>
+            <button class="chip" type="button" id="cards-btn" aria-haspopup="dialog"><i class="ph ph-cards" aria-hidden="true"></i><span id="cards-label">Tarjetas · 0</span></button>
+          </div>
+          <div class="suggest" id="suggest" aria-label="Preguntas sugeridas"></div>
+          <form class="composer" id="form-ia">
+            <i class="ph ph-sparkle" aria-hidden="true"></i>
+            <input class="composer__input" id="ia-input" name="pregunta" type="text" placeholder="Pregunta a la IA…" aria-label="Pregunta para la IA" autocomplete="off">
+            <button class="composer__send" type="submit" aria-label="Enviar pregunta"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></button>
+          </form>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Visor de fuentes: abre el archivo en la página citada, con el fragmento resaltado -->
+    <aside class="viewer" id="viewer" role="dialog" aria-labelledby="viewer-title" hidden>
+      <header class="pane__head">
+        <div class="pane__heading">
+          <h2 class="pane__title" id="viewer-title">Fuente</h2>
+          <p class="pane__sub" id="viewer-sub"></p>
+        </div>
+        <button class="icon-btn icon-btn--sm" type="button" id="viewer-close" aria-label="Cerrar el visor de fuentes"><i class="ph ph-x" aria-hidden="true"></i></button>
+      </header>
+      <div class="viewer__body" id="viewer-body"></div>
+      <footer class="viewer__foot">
+        <button class="icon-btn icon-btn--sm" type="button" id="viewer-prev" aria-label="Fuente anterior"><i class="ph ph-caret-left" aria-hidden="true"></i></button>
+        <p class="pane__sub" id="viewer-count"></p>
+        <button class="icon-btn icon-btn--sm" type="button" id="viewer-next" aria-label="Fuente siguiente"><i class="ph ph-caret-right" aria-hidden="true"></i></button>
+      </footer>
+    </aside>
+
+    <!-- Pestañas inferiores (solo en pantallas pequeñas) -->
+    <nav class="tabbar" id="tabbar" aria-label="Secciones de la sala" hidden>
+      <button class="tabbar__btn" type="button" data-tab-go="chat" aria-current="true"><i class="ph ph-chats-circle" aria-hidden="true"></i>Chat</button>
+      <button class="tabbar__btn" type="button" data-tab-go="files" aria-current="false"><i class="ph ph-files" aria-hidden="true"></i>Archivos</button>
+      <button class="tabbar__btn" type="button" data-tab-go="ai" aria-current="false"><i class="ph ph-sparkle" aria-hidden="true"></i>IA</button>
+    </nav>
+  </div>
+
+  <dialog class="dialog dialog--wide" id="dlg-sources" aria-labelledby="dlg-sources-title">
+    <div class="dialog__form">
+      <h2 id="dlg-sources-title" class="heading-section">Fuentes de la IA</h2>
+      <p class="ai-intro">Elige qué archivos puede leer la IA al responderte. Solo cambia tus respuestas privadas.</p>
+      <ul class="files-all" id="src-list" aria-label="Archivos de la sala"></ul>
+      <div class="actions">
+        <button class="btn btn--secondary" type="button" id="src-all">Activar todos</button>
+        <button class="btn btn--secondary" type="button" id="src-none">Desactivar todos</button>
+        <button class="btn btn--primary" type="button" data-close>Listo</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog dialog--wide" id="dlg-cards" aria-labelledby="dlg-cards-title">
+    <div class="dialog__form">
+      <h2 id="dlg-cards-title" class="heading-section">Tarjetas de estudio</h2>
+      <p class="ai-intro">Abre una tarjeta para ver la respuesta. Guarda las tuyas desde cualquier respuesta de la IA.</p>
+      <ul class="cards" id="cards-list" aria-label="Tarjetas guardadas"></ul>
+      <p class="ai-intro" id="cards-none">Aún no tienes tarjetas. Usa el botón de tarjeta bajo una respuesta con fuentes.</p>
+      <div class="actions"><button class="btn btn--secondary" type="button" data-close>Cerrar</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="dlg-poll" aria-labelledby="dlg-poll-title">
+    <form method="dialog" class="dialog__form" id="form-poll">
+      <h2 id="dlg-poll-title" class="heading-section">Nueva encuesta</h2>
+      <div class="field">
+        <label for="poll-q">Pregunta</label>
+        <input class="input" id="poll-q" type="text" maxlength="90" autocomplete="off" placeholder="¿Repaso el jueves o el viernes?">
+      </div>
+      <div class="field-group" id="poll-opts"></div>
+      <button class="btn btn--secondary" type="button" id="poll-add">Añadir opción</button>
+      <div class="actions">
+        <button class="btn btn--primary" type="submit">Publicar en el chat</button>
+        <button class="btn btn--secondary" type="button" data-close>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog dialog--wide" id="dlg-search" aria-labelledby="dlg-search-title">
+    <div class="dialog__form">
+      <h2 id="dlg-search-title" class="heading-section">Buscar en la sala</h2>
+      <label class="visually-hidden" for="search-q">Buscar en mensajes y archivos</label>
+      <input class="input" id="search-q" type="search" placeholder="Mensajes y archivos" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="search-list">
+      <ul class="files-all" id="search-list" role="listbox" aria-label="Resultados"></ul>
+      <p class="ai-intro" id="search-none" hidden>No hay resultados.</p>
+      <div class="actions"><button class="btn btn--secondary" type="button" data-close>Cerrar</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="dlg-shortcuts" aria-labelledby="dlg-shortcuts-title">
+    <div class="dialog__form">
+      <h2 id="dlg-shortcuts-title" class="heading-section">Atajos de teclado</h2>
+      <dl class="keys">
+        <div><dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Buscar en mensajes y archivos</dd></div>
+        <div><dt><kbd>Ctrl</kbd> <kbd>/</kbd></dt><dd>Ir al chat con la IA</dd></div>
+        <div><dt><kbd>?</kbd></dt><dd>Mostrar esta lista</dd></div>
+        <div><dt><kbd>@</kbd></dt><dd>Mencionar a un miembro o un archivo</dd></div>
+        <div><dt><kbd>Enter</kbd></dt><dd>Enviar el mensaje</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Cerrar el visor, la lista o la respuesta</dd></div>
+      </dl>
+      <p class="ai-intro">En Mac, usa <kbd>⌘</kbd> en lugar de <kbd>Ctrl</kbd>.</p>
+      <div class="actions"><button class="btn btn--secondary" type="button" data-close>Cerrar</button></div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog dialog--wide" id="dlg-files" aria-labelledby="dlg-files-title">
+    <div class="dialog__form">
+      <h2 id="dlg-files-title" class="heading-section">Archivos de la sala</h2>
+      <div class="files-tools">
+        <label class="visually-hidden" for="files-q">Buscar un archivo</label>
+        <input class="input" id="files-q" type="search" placeholder="Buscar archivo o persona" autocomplete="off">
+        <label class="visually-hidden" for="files-sort">Ordenar por</label>
+        <select class="input" id="files-sort">
+          <option value="recent">Más recientes</option>
+          <option value="name">Nombre (A–Z)</option>
+          <option value="by">Quién lo subió</option>
+        </select>
+      </div>
+      <p class="overline" id="files-total" aria-live="polite"></p>
+      <ul class="files-all" id="files-all"></ul>
+      <p class="ai-intro" id="files-empty" hidden></p>
+      <div class="actions">
+        <button class="btn btn--primary" type="button" data-action="upload">Subir archivo<i class="ph ph-plus" aria-hidden="true"></i></button>
+        <button class="btn btn--secondary" type="button" data-close>Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="dlg-details" aria-labelledby="dlg-details-title">
+    <form method="dialog" class="dialog__form" id="form-details">
+      <h2 id="dlg-details-title" class="heading-section">Detalles de la sala</h2>
+      <p class="ai-intro" id="det-note"></p>
+      <div class="field">
+        <label for="det-name">Nombre</label>
+        <input class="input" id="det-name" type="text" maxlength="40" required autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="det-desc">Descripción</label>
+        <input class="input" id="det-desc" type="text" maxlength="80" autocomplete="off">
+      </div>
+      <dl class="facts-list" id="det-facts"></dl>
+      <div>
+        <p class="overline">Miembros</p>
+        <ul class="rows" id="det-members"></ul>
+      </div>
+      <div class="actions">
+        <button class="btn btn--primary" type="submit" id="det-save">Guardar cambios</button>
+        <button class="btn btn--secondary" type="button" data-close>Cerrar</button>
+        <button class="btn btn--secondary btn--danger" type="button" id="leave-room">Salir de la sala</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog dialog--wide dialog--settings" id="dlg-settings" aria-labelledby="dlg-settings-title">
+    <div class="dialog__form">
+      <div>
+        <h2 id="dlg-settings-title" class="heading-section">Ajustes de la sala</h2>
+        <p class="ai-intro" id="set-role"></p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Secciones de los ajustes">
+        <button class="tab" type="button" role="tab" id="stab-general" data-stab="general" aria-selected="true" aria-controls="spane-general">General</button>
+        <button class="tab" type="button" role="tab" id="stab-members" data-stab="members" aria-selected="false" aria-controls="spane-members">Miembros<span class="tab__count" id="stab-members-count"></span><span class="tab__dot" id="stab-members-dot" hidden></span></button>
+        <button class="tab" type="button" role="tab" id="stab-invites" data-stab="invites" aria-selected="false" aria-controls="spane-invites">Invitaciones</button>
+        <button class="tab" type="button" role="tab" id="stab-risk" data-stab="risk" aria-selected="false" aria-controls="spane-risk">Zona de riesgo</button>
+      </div>
+
+      <form class="dialog__form settings__pane" id="spane-general" role="tabpanel" aria-labelledby="stab-general">
+        <div class="field">
+          <label for="set-name">Nombre</label>
+          <input class="input" id="set-name" type="text" maxlength="40" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="set-desc">Descripción</label>
+          <input class="input" id="set-desc" type="text" maxlength="80" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="set-tone">Color de la sala</label>
+          <select class="input" id="set-tone"><option value="a">Verde</option><option value="b">Ámbar</option><option value="c">Gris</option></select>
+        </div>
+        <div class="actions">
+          <button class="btn btn--primary" type="submit">Guardar cambios</button>
+        </div>
+      </form>
+
+      <div class="dialog__form settings__pane" id="spane-members" role="tabpanel" aria-labelledby="stab-members" hidden>
+        <div id="set-requests-wrap">
+          <p class="overline">Solicitudes de ingreso · <span id="set-requests-count">0</span></p>
+          <ul class="rows set-list" id="set-requests"></ul>
+        </div>
+        <div>
+          <p class="overline">Miembros y roles</p>
+          <ul class="rows set-list" id="set-members"></ul>
+        </div>
+      </div>
+
+      <div class="dialog__form settings__pane" id="spane-invites" role="tabpanel" aria-labelledby="stab-invites" hidden>
+        <label class="check"><input type="checkbox" id="set-link-on"><span>Enlace de invitación activo</span></label>
+        <div class="field">
+          <label for="set-link">Enlace de invitación</label>
+          <div class="copy-field">
+            <input class="input" id="set-link" type="text" readonly>
+            <button class="btn btn--secondary" type="button" id="set-copy">Copiar<i class="ph ph-copy" aria-hidden="true"></i></button>
+            <button class="btn btn--secondary" type="button" id="set-regen">Regenerar<i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button>
+          </div>
+          <p class="hint">Al regenerarlo, el enlace anterior deja de funcionar.</p>
+        </div>
+        <label class="check"><input type="checkbox" id="set-approval"><span>Pedir aprobación para entrar con el enlace</span></label>
+        <p class="hint">Quien abra el enlace queda en espera hasta que el dueño o un administrador acepte su solicitud.</p>
+        <div class="field">
+          <label for="set-who">Quién puede invitar</label>
+          <select class="input" id="set-who"><option value="admins">Solo el dueño y los administradores</option><option value="all">Todos los miembros</option></select>
+        </div>
+        <div class="actions">
+          <button class="btn btn--secondary" type="button" id="set-sim">Simular que alguien abre el enlace<i class="ph ph-user-plus" aria-hidden="true"></i></button>
+          <a class="btn btn--secondary" id="set-preview" href="#">Ver cómo lo ve quien entra<i class="ph ph-arrow-square-out" aria-hidden="true"></i></a>
+        </div>
+        <p class="hint">Solo para la demo: no hay otros usuarios reales, así que esto crea una solicitud de ejemplo.</p>
+      </div>
+
+      <div class="dialog__form settings__pane" id="spane-risk" role="tabpanel" aria-labelledby="stab-risk" hidden>
+        <div class="risk">
+          <div class="risk__text"><p class="risk__title">Transferir la sala</p><p class="hint">La persona elegida pasa a ser la dueña. Tú quedas como miembro.</p></div>
+          <div class="risk__act"><select class="input" id="set-transfer-to" aria-label="Nuevo dueño"></select><button class="btn btn--secondary" type="button" id="set-transfer">Transferir</button></div>
+        </div>
+        <div class="risk">
+          <div class="risk__text"><p class="risk__title" id="risk-archive-title">Archivar la sala</p><p class="hint" id="risk-archive-hint">Queda en solo lectura: nadie puede escribir ni subir archivos. Puedes reactivarla cuando quieras.</p></div>
+          <div class="risk__act"><button class="btn btn--secondary" type="button" id="set-archive">Archivar</button></div>
+        </div>
+        <div class="risk risk--danger">
+          <div class="risk__text"><p class="risk__title">Eliminar la sala</p><p class="hint">Se borran el chat, los archivos y los miembros. No se puede deshacer.</p></div>
+          <div class="risk__act"><button class="btn btn--secondary btn--danger" type="button" id="set-delete">Eliminar sala</button></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn--secondary" type="button" data-close>Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="dlg-confirm" aria-labelledby="confirm-title">
+    <div class="dialog__form">
+      <h2 id="confirm-title" class="heading-section"></h2>
+      <p class="ai-intro" id="confirm-text"></p>
+      <div class="field" id="confirm-typed" hidden>
+        <label for="confirm-input" id="confirm-label"></label>
+        <input class="input" id="confirm-input" type="text" autocomplete="off">
+      </div>
+      <div class="actions">
+        <button class="btn btn--primary btn--danger" type="button" id="confirm-ok">Confirmar</button>
+        <button class="btn btn--secondary" type="button" data-close autofocus>Cancelar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="dlg-leave" aria-labelledby="dlg-leave-title">
+    <div class="dialog__form">
+      <h2 id="dlg-leave-title" class="heading-section">¿Salir de «<span id="leave-name"></span>»?</h2>
+      <p class="ai-intro" id="leave-note"></p>
+      <div class="actions">
+        <button class="btn btn--primary btn--danger" type="button" id="confirm-leave">Salir de la sala</button>
+        <button class="btn btn--secondary" type="button" data-close>Cancelar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog" id="dlg-profile" aria-labelledby="dlg-profile-title">
+    <form method="dialog" class="dialog__form" id="form-profile">
+      <h2 id="dlg-profile-title" class="heading-section">Tu perfil</h2>
+      <div class="field">
+        <label for="prof-name">Nombre</label>
+        <input class="input" id="prof-name" type="text" maxlength="24" required autocomplete="off">
+      </div>
+      <fieldset class="field swatches">
+        <legend>Color del avatar</legend>
+        <label class="swatch"><input class="visually-hidden" type="radio" name="prof-color" value="a"><span class="avatar avatar--a" data-swatch-ini>VR</span><span class="visually-hidden">Azul</span></label>
+        <label class="swatch"><input class="visually-hidden" type="radio" name="prof-color" value="b"><span class="avatar avatar--b" data-swatch-ini>VR</span><span class="visually-hidden">Gris</span></label>
+        <label class="swatch"><input class="visually-hidden" type="radio" name="prof-color" value="c"><span class="avatar avatar--c" data-swatch-ini>VR</span><span class="visually-hidden">Ámbar</span></label>
+      </fieldset>
+      <div class="field">
+        <label for="prof-theme">Tema</label>
+        <select class="input" id="prof-theme"><option value="light">Claro</option><option value="dark">Oscuro</option></select>
+      </div>
+      <label class="check"><input type="checkbox" id="prof-notify"><span>Avisos de mensajes nuevos</span></label>
+      <div class="actions">
+        <button class="btn btn--primary" type="submit">Guardar</button>
+        <button class="btn btn--secondary" type="button" data-close>Cerrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog" id="dlg-invite" aria-labelledby="dlg-invite-title">
+    <form method="dialog" class="dialog__form" id="form-invite">
+      <h2 id="dlg-invite-title" class="heading-section">Invitar a otro usuario</h2>
+      <p class="ai-intro">Quien acepte será miembro de <strong id="invite-room">esta sala</strong>: podrá chatear, subir archivos y usar la IA.</p>
+      <div class="field">
+        <label for="invite-link">Enlace de invitación</label>
+        <div class="copy-field">
+          <input class="input" id="invite-link" type="text" readonly>
+          <button class="btn btn--secondary" type="button" id="copy-link">Copiar enlace<i class="ph ph-copy" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <p class="ai-intro" id="invite-note"></p>
+      <p class="ai-intro">O invita por correo o nombre de usuario:</p>
+      <div class="field">
+        <label for="invite-user">Correo o nombre de usuario</label>
+        <input class="input" id="invite-user" name="usuario" type="text" required autocomplete="off">
+      </div>
+      <div class="actions">
+        <button class="btn btn--primary" type="submit" value="enviar">Enviar invitación</button>
+        <button class="btn btn--secondary" type="button" data-close>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="gate" id="gate" role="region" aria-labelledby="gate-title" hidden>
+    <div class="gate__card card">
+      <img class="gate__logo" src="assets/public/logo_azul_kubo.svg" alt="kubo" width="1420" height="459">
+      <p class="overline" id="gate-over">Invitación a una sala</p>
+      <h1 class="heading-section" id="gate-title"></h1>
+      <p class="ai-intro" id="gate-text" aria-live="polite"></p>
+      <div class="actions">
+        <button class="btn btn--primary" type="button" id="gate-go">Solicitar unirse</button>
+        <a class="btn btn--secondary" id="gate-back" href="salas.html">Ahora no</a>
+      </div>
+    </div>
+  </div>
+  <div class="uploads" id="uploads" aria-live="polite"></div>
+  <div class="dropzone" id="dropzone" aria-hidden="true" hidden><p><i class="ph ph-upload-simple" aria-hidden="true"></i>Suelta tus archivos para subirlos a la sala</p></div>
+  <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+
+  <script type="module" src="/src/entries/sala.js"></script>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      function done() { root.classList.remove("is-loading"); }
+      if (document.readyState === "complete") done();
+      else { addEventListener("load", done); setTimeout(done, 5000); }
+    })();
+  </script>
+</body>
+</html>

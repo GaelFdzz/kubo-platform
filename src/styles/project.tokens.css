@@ -1,0 +1,353 @@
+/* =========================================================
+   KUBO — project.tokens.css  (carga DESPUÉS de tokens.css)
+   config: context landing · density spacious · theme light
+           font.display Bricolage Grotesque · font.sans Inter · font.mono system
+           radius.profile default · icon @phosphor-icons/web regular
+   ========================================================= */
+
+/* ---------- 1. PRIMITIVOS DE MARCA (--p-*) ---------- */
+:root {
+  /* Neutros fríos: mismos pasos de luminosidad que el placeholder, con un matiz de 0.012 en hue 260.
+     neutral-0 = #FFFFFF (surface.base) · neutral-50 = #F4F7FC (surface.subtle).
+     neutral-100/200 bajan para separar hover/sunken del subtle (50 ≈ 0.975). */
+  --p-color-neutral-0: oklch(1 0 0);
+  --p-color-neutral-50: oklch(0.9753 0.0074 260.73);
+  --p-color-neutral-100: oklch(0.955 0.01 267.3);
+  --p-color-neutral-200: oklch(0.92 0.012 267.3);
+  --p-color-neutral-300: oklch(0.87 0.012 267.3);
+  --p-color-neutral-400: oklch(0.708 0.012 267.3);
+  --p-color-neutral-500: oklch(0.556 0.012 267.3);   /* 4.7:1 sobre blanco · 4.4:1 sobre subtle → borde de control ≥ 3:1 */
+  --p-color-neutral-600: oklch(0.439 0.012 267.3);   /* 7.8:1 sobre blanco */
+  --p-color-neutral-700: oklch(0.371 0.012 267.3);
+  --p-color-neutral-800: oklch(0.269 0.012 267.3);
+  --p-color-neutral-900: oklch(0.205 0.012 267.3);
+  --p-color-neutral-950: oklch(0.145 0.012 267.3);
+  --p-color-neutral-1000: oklch(0.1 0 0);
+
+  /* Grises puros (sin matiz) para las pantallas de la plataforma: blanco, negro y gris;
+     el color queda solo para el acento y los avatares de usuario. */
+  --p-color-gray-50: oklch(0.975 0 0);
+  --p-color-gray-100: oklch(0.955 0 0);
+  --p-color-gray-200: oklch(0.92 0 0);
+  --p-color-gray-300: oklch(0.88 0 0);
+  --p-color-gray-600: oklch(0.45 0 0);
+
+  /* Acento índigo-cobalto, extraído del icono de la app (logo_blanco_kubo.jpeg, degradado #2545E5 → #12238D).
+     600 = #2039BB (tono frecuente del icono, más oscuro que el cobalto anterior) · 500 = #2646E2 (el azul principal del icono).
+     Contraste medido (sRGB, WCAG):
+       600 sobre #FFF 8.9:1 · sobre #F4F7FC 8.3:1  → text.link, focus.ring (≥ 3:1) y fg blanco sobre bg 600 (8.9:1)
+       500 con texto blanco 6.9:1                  → action.primary hover
+       700 con texto blanco 12:1                   → action.primary active */
+  --p-color-accent-50: oklch(0.975 0.012 267.3);
+  --p-color-accent-100: oklch(0.95 0.025 267.3);
+  --p-color-accent-200: oklch(0.9 0.05 267.3);
+  --p-color-accent-300: oklch(0.83 0.09 267.3);
+  --p-color-accent-400: oklch(0.7 0.14 267.3);       /* cara superior del cubo */
+  --p-color-accent-500: oklch(0.4869 0.2363 266.87); /* #2646E2 */
+  --p-color-accent-600: oklch(0.4244 0.2038 267.31); /* #2039BB */
+  --p-color-accent-700: oklch(0.3504 0.1779 267.33); /* #152795 */
+  --p-color-accent-800: oklch(0.2952 0.1487 267.55); /* #0F1D75 */
+
+  /* Extensiones de tamaño (paso = 0.25rem). Motivo: medidas de layout propias de KUBO. */
+  --p-size-2: 0.5rem;     /* indicador de estado */
+  --p-size-14: 3.5rem;    /* alto de la barra superior de la sala */
+  --p-size-15: 3.75rem;   /* alto de las cabeceras de los paneles */
+  --p-size-16: 4rem;      /* alto de la navbar */
+  --p-size-24: 6rem;      /* ilustración de la tarjeta «crear sala» */
+  --p-size-48: 12rem;     /* cargador y arte del cierre (móvil) */
+  --p-size-60: 15rem;     /* panel de canales de la vista previa */
+  --p-size-112: 28rem;    /* ancho del visor de fuentes */
+  --p-size-96: 24rem;    /* ilustración de la declaración */
+  --p-size-176: 44rem;    /* ancho de lectura del chat */
+  --p-size-72: 18rem;     /* ancho mínimo de tarjeta */
+  --p-size-80: 20rem;     /* panel de notas/IA de la vista previa */
+  --p-measure-20: 20ch;   /* medida del titular del hero */
+
+  --p-size-42: 10.5rem;   /* riel de canales de la vista previa */
+  --p-size-75: 18.75rem;  /* tarjeta flotante del hero */
+  --p-size-144: 36rem;    /* alto mínimo de la vista previa cuando la sección crece (móvil) */
+  --p-screen: 100svh;     /* una pantalla */
+
+  /* Movimiento */
+  --p-motion-80: 80ms;
+  --p-motion-150: 150ms;
+  --p-motion-600: 600ms;
+  --p-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --p-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --p-scale-press: 0.985;
+
+  /* Ritmo de pantalla (1 sección = 1 o 2 pantallas): navbar 64 + 48 arriba, 48 abajo */
+  --p-pad-top: calc(var(--p-size-16) + var(--p-space-12));
+}
+
+/* ---------- 2. SEMÁNTICOS DE MARCA ---------- */
+:root {
+
+  /* Familias */
+  --font-sans: "Inter", var(--p-font-family-sans);
+  --font-display: "Bricolage Grotesque", var(--p-font-family-sans);   /* solo display / heading-1 / wordmark */
+  --font-mono: var(--p-font-family-mono);
+
+  /* Acción primaria: hover = #0066FF (500), active = 700 */
+  --gradient-sparkle: linear-gradient(115deg, var(--color-text-primary) 0 38%, var(--p-color-accent-400) 44%, var(--p-color-accent-500) 50%, var(--p-color-accent-300) 56%, var(--color-text-primary) 62% 100%);
+  --color-glow: color-mix(in oklch, var(--p-color-accent-500) 35%, transparent);
+  --color-action-primary-bg-hover: light-dark(var(--p-color-accent-500), var(--p-color-accent-200));
+  --color-action-primary-bg-active: light-dark(var(--p-color-accent-700), var(--p-color-accent-300));
+
+  /* Enlaces */
+  --color-text-link-hover: light-dark(var(--p-color-accent-800), var(--p-color-accent-50));
+
+  /* Marca */
+  --color-surface-brand: var(--p-color-accent-600);
+  --color-surface-brand-subtle: var(--p-color-accent-50);
+  --color-surface-nav: light-dark(color-mix(in oklch, var(--p-color-neutral-0) 86%, transparent), color-mix(in oklch, var(--p-color-neutral-900) 86%, transparent));
+  --color-surface-glow: color-mix(in oklch, var(--p-color-accent-500) 14%, transparent);
+  --color-text-on-brand: var(--p-color-neutral-0);
+  --color-text-on-brand-muted: var(--p-color-accent-100);
+  --color-border-on-brand: color-mix(in oklch, var(--p-color-neutral-0) 48%, transparent);
+  --color-focus-ring-on-brand: var(--p-color-neutral-0);
+  --color-icon-accent: var(--p-color-accent-500);
+
+  /* Acción inversa (sobre fondo de marca) */
+  --color-action-inverse-bg-default: var(--p-color-neutral-0);
+  --color-action-inverse-bg-hover: var(--p-color-accent-50);
+  --color-action-inverse-bg-active: var(--p-color-accent-100);
+  --color-action-inverse-fg-default: var(--p-color-accent-700);
+
+  /* Logotipo (caras del cubo) */
+
+  /* Logotipo sobre fondo de marca */
+
+  /* Capas modales */
+  --color-overlay: color-mix(in oklch, var(--p-color-neutral-950) 55%, transparent);
+
+  /* Enlaces sobre fondo de marca */
+  --color-text-link-on-brand: var(--p-color-neutral-0);
+
+  /* Tamaños */
+  --size-logo-height: var(--p-size-10);
+  --size-logo-aspect: 3.094;  /* proporción de logo_azul_kubo.svg */
+  --size-loader: var(--p-size-48);
+  --size-app-icon: var(--p-size-16);
+  --radius-app-icon: 22.4%;
+  --size-mascot: var(--p-size-42);
+  --size-dialog: var(--p-size-96);
+  --size-room-art: var(--p-size-24);
+  --size-statement-art: var(--p-size-60);
+  --size-hand-left: 0%;                      /* la mano que saluda, como fracción del dibujo completo (1366×1396) */
+  --size-hand-top: 33.67%;
+  --size-hand-width: 21.96%;
+  --origin-hand: 87% 67%;                    /* la muñeca: el giro nace ahí */
+  --size-mascot-shift: calc(var(--size-mascot) * -1 + var(--p-space-2));   /* el costado cortado de kubo se esconde tras el borde del panel */
+  --size-navbar-height: var(--p-size-16);
+  --size-menu: var(--p-size-48);
+  --size-shell-topbar: var(--p-size-14);
+  --size-shell-pane-head: var(--p-size-15);
+  --size-topbar-control: var(--p-size-10);
+  --size-control-compact: var(--p-size-8);
+  --color-toggle-on-bg: color-mix(in oklch, var(--p-color-accent-500) 10%, transparent);
+  --color-toggle-on-border: color-mix(in oklch, var(--p-color-accent-500) 45%, transparent);
+  --color-toggle-on-fg: light-dark(var(--p-color-accent-600), color-mix(in oklch, var(--p-color-accent-500) 45%, white));
+  --size-shell-dock: var(--p-size-16);
+  --size-shell-sidebar: var(--p-size-72);
+  --size-shell-ai: var(--p-size-96);
+  --size-shell-reading: var(--p-size-176);
+  --size-avatar-md: var(--p-size-8);
+  --size-avatar-sm: var(--p-size-6);
+  --size-tile-icon: var(--p-size-12);
+  --size-status-dot: var(--p-size-2);
+  --size-pane-rail: var(--p-size-42);
+  --size-preview-min: var(--p-size-144);
+  --size-blur-surface: var(--p-size-3);
+
+  /* Ritmo de pantalla */
+  --space-section-pad-top: var(--p-pad-top);
+  --space-section-pad-bottom: var(--p-space-20);
+  --space-hero-pad-bottom: var(--p-space-16);
+
+  /* Movimiento */
+  --motion-duration-fast: var(--p-motion-150);
+  --motion-duration-shimmer: 6s;   /* ciclo del destello del icono de la IA: barrido corto + reposo */
+  --motion-duration-enter: var(--p-motion-600);
+  --motion-stagger: var(--p-motion-80);
+  --motion-ease-standard: var(--p-ease-out);
+  --motion-ease-enter: var(--p-ease-enter);
+  --motion-press-scale: var(--p-scale-press);
+
+  /* Layout por viewport (mobile-first). Solo reasignan estructura macro; lo micro no cambia (§3.8). */
+  --size-layout-nav-links: none;
+  --size-layout-feature-columns: minmax(0, 1fr);
+  --size-layout-foot-cols: repeat(2, minmax(0, 1fr));
+  --size-layout-feature-flip: 0;
+  --size-layout-theme-toggle: none;
+  --size-layout-rail-display: none;
+  --size-layout-hero-columns: minmax(0, 1fr);
+  --size-layout-pane-overflow: visible;
+  --size-layout-viewer-top: 0rem;
+  --layout-chat-send: grid;
+  --size-preview-frame-inline: 1024px;
+  --size-preview-frame-block: 768px;
+  --scale-preview: 0.55;
+  --size-viewer: var(--p-size-112);
+  --size-line-full: 100%;
+  --size-line-long: 92%;
+  --size-line-mid: 78%;
+  --size-line-short: 56%;
+  --motion-duration-typing: 1.2s;
+  --motion-duration-trail: 1.8s;
+  --filter-logo: none;   /* el logo azul se aclara en modo oscuro */
+  --opacity-react-add: 1;   /* rebote de los puntos de «está escribiendo» */
+  --size-layout-shell-columns: minmax(0, 1fr);
+  --size-layout-shell-rows: none;
+  --size-layout-topbar-wrap: wrap;
+  --size-layout-rule-inline: 0;
+  --size-layout-rule-block: var(--border-width-default);
+  --size-layout-shell-columns-closed: minmax(0, 1fr);
+  --size-layout-shell-height: auto;
+  --size-layout-shell-dock: none;
+  --size-layout-work-columns: minmax(0, 1fr);
+  --size-layout-sidebar-order: 3;
+  --size-layout-sidebar-closed: grid;
+  --size-layout-rooms-columns: minmax(0, 1fr);
+  --size-layout-invite-actions: 1 / -1;
+  --size-layout-invite-columns: auto minmax(0, 1fr);
+  --size-search-basis: 16rem;
+  --size-dot: 0.375rem;
+  --size-count: 1.5rem;
+  --size-settings: 36rem;
+  --size-settings-pane: 18rem;
+  --size-gate-logo: 6rem;
+  --size-set-name: 7rem;
+  --size-room-slot-min: 10rem;
+  --size-layout-statement-columns: minmax(0, 1fr);
+  --size-layout-mascot-display: none;
+  --size-layout-steps-columns: minmax(0, 1fr);
+  --size-layout-closing-columns: minmax(0, 1fr);
+  --size-layout-screen: var(--p-screen);      /* cada sección ocupa al menos una pantalla */
+  --size-layout-use-m: 1;                     /* 1 = usa --screens-m (móvil/tablet); 0 = usa --screens */
+  --size-preview-min: 0rem;
+  --text-title-card-size: var(--p-font-size-1);
+  --text-title-card-line-height: var(--p-line-height-7);
+  --text-headline-short-size: var(--p-font-size-2);
+  --text-headline-short-line-height: var(--p-line-height-8);
+  --text-headline-xl-size: var(--p-font-size-3);
+  --text-headline-xl-line-height: var(--p-line-height-10);
+}
+
+@media (min-width: 24rem) {
+  :root { --size-layout-theme-toggle: grid; }
+}
+@media (min-width: 40rem) {
+  :root {
+    --text-headline-short-size: var(--p-font-size-3);
+    --text-headline-short-line-height: var(--p-line-height-10);
+    --text-headline-xl-size: var(--p-font-size-4);
+    --text-headline-xl-line-height: var(--p-line-height-12);
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --text-headline-short-size: var(--text-heading-1-size);
+    --text-headline-short-line-height: var(--text-heading-1-line-height);
+    --text-headline-xl-size: var(--text-display-size);
+    --text-headline-xl-line-height: var(--text-display-line-height);
+    --text-title-card-size: var(--text-heading-3-size);
+    --text-title-card-line-height: var(--text-heading-3-line-height);
+    --size-layout-nav-links: flex;
+    --size-layout-rail-display: flex;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --size-layout-hero-columns: repeat(2, minmax(0, 1fr));
+    --size-layout-mascot-display: block;
+    --size-layout-statement-columns: minmax(0, 7fr) minmax(0, 5fr);
+    --size-statement-art: var(--p-size-96);
+    --size-layout-steps-columns: repeat(3, minmax(0, 1fr));
+    --size-layout-feature-columns: repeat(2, minmax(0, 1fr));
+    --size-layout-foot-cols: repeat(4, minmax(0, 1fr));
+    --size-layout-feature-flip: -1;
+    --size-layout-closing-columns: minmax(0, 1fr) auto;
+    --size-layout-use-m: 0;
+    --size-preview-min: var(--p-size-144);
+  }
+}
+
+@media (min-width: 72rem) {
+  :root {
+    --size-mascot: var(--p-size-48);
+  }
+}
+
+@media (min-width: 88rem) {
+  :root {
+    --size-mascot: var(--p-size-60);
+  }
+}
+
+/* Página «Mis salas» */
+@media (min-width: 40rem) {
+  :root {
+    --size-layout-rooms-columns: repeat(2, minmax(0, 1fr));
+    --size-layout-invite-columns: auto minmax(0, 1fr) auto;
+    --size-layout-invite-actions: auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --size-layout-rooms-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Sala de estudio: tres paneles a pantalla completa, cada uno con su propio scroll */
+@media (min-width: 64rem) {
+  :root {
+    --size-layout-pane-overflow: auto;
+    --size-layout-viewer-top: var(--size-shell-topbar);
+    --layout-chat-send: none;   /* en pantallas grandes se envía con Enter */
+    --size-layout-shell-columns: var(--size-shell-sidebar) minmax(0, 1fr);
+    --size-layout-shell-rows: var(--size-shell-topbar) minmax(0, 1fr);
+    --size-layout-topbar-wrap: nowrap;
+    --size-layout-rule-inline: var(--border-width-default);
+    --size-layout-rule-block: 0;
+    --size-layout-shell-columns-closed: var(--size-shell-dock) minmax(0, 1fr);
+    --size-layout-shell-height: var(--p-screen);
+    --size-layout-shell-dock: flex;
+    --size-layout-work-columns: minmax(0, 1fr) var(--size-shell-ai);
+    --size-layout-sidebar-order: 0;
+    --size-layout-sidebar-closed: grid;
+  }
+}
+
+/* ---------- Pantallas de la plataforma: monocromo + acento solo donde resalta ---------- */
+:root[data-surface="app"] {
+  --color-surface-subtle: light-dark(var(--p-color-gray-50), var(--p-color-neutral-950));
+  --color-surface-hover: light-dark(var(--p-color-gray-100), var(--p-color-neutral-800));
+  --color-surface-sunken: light-dark(var(--p-color-gray-100), var(--p-color-neutral-1000));
+  --color-surface-hover-strong: light-dark(var(--p-color-gray-300), var(--p-color-neutral-700)); /* hover sobre el fondo de la página: se nota y deja el texto ≥ 4.5:1 al subirlo a primario */
+  --color-surface-selected: light-dark(var(--p-color-gray-100), var(--p-color-neutral-800));
+  --color-surface-brand-subtle: light-dark(var(--p-color-gray-100), var(--p-color-neutral-800));
+  --color-text-secondary: light-dark(var(--p-color-gray-600), var(--p-color-neutral-400));
+  --color-text-link: light-dark(var(--p-color-neutral-1000), var(--p-color-neutral-50));
+  --color-text-link-hover: light-dark(var(--p-color-gray-600), var(--p-color-neutral-400));
+  --color-border-subtle: light-dark(var(--p-color-gray-200), var(--p-color-neutral-800));
+  --color-border-default: light-dark(var(--p-color-gray-200), var(--p-color-neutral-800));
+  --color-border-control: light-dark(var(--p-color-gray-300), var(--p-color-neutral-700));
+  --color-action-secondary-border-default: light-dark(var(--p-color-gray-300), var(--p-color-neutral-700));
+  --color-action-secondary-bg-hover: light-dark(var(--p-color-gray-100), var(--p-color-neutral-800));
+  --color-icon-accent: light-dark(var(--p-color-gray-600), var(--p-color-neutral-400));
+  --color-status-success-fg: light-dark(var(--p-color-gray-600), var(--p-color-neutral-400));
+  --color-status-success-bg: light-dark(var(--p-color-gray-100), var(--p-color-neutral-800));
+  --color-status-success-border: light-dark(var(--p-color-gray-200), var(--p-color-neutral-700));
+  --color-presence-online: oklch(0.66 0.11 156);   /* el verde de «en línea» se conserva en la app monocroma */
+}
+
+:root[data-theme="dark"] { --filter-logo: brightness(0) invert(1); }
+
+/* Con puntero que pasa el cursor, el botón de reaccionar solo aparece al apuntar al mensaje */
+@media (hover: hover) {
+  :root { --opacity-react-add: 0; }
+}

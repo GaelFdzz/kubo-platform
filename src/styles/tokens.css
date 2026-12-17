@@ -1,0 +1,288 @@
+/* =========================================================
+   DESIGN FOUNDATION v1.1.0 — tokens.css
+   ========================================================= */
+
+/* ---------- 1. PRIMITIVOS (--p-*) · solo los lee la capa semántica ---------- */
+:root {
+  /* Espacio · base 4px (0.25rem) */
+  --p-space-0: 0;
+  --p-space-0-5: 0.125rem;  /* 2px  · óptico */
+  --p-space-1: 0.25rem;     /* 4px */
+  --p-space-1-5: 0.375rem;  /* 6px  · óptico */
+  --p-space-2: 0.5rem;      /* 8px */
+  --p-space-3: 0.75rem;     /* 12px */
+  --p-space-4: 1rem;        /* 16px */
+  --p-space-6: 1.5rem;      /* 24px */
+  --p-space-8: 2rem;        /* 32px */
+  --p-space-12: 3rem;       /* 48px */
+  --p-space-16: 4rem;       /* 64px */
+  --p-space-20: 5rem;       /* 80px */
+  --p-space-24: 6rem;       /* 96px */
+  --p-space-28: 7rem;       /* 112px */
+  --p-space-32: 8rem;       /* 128px */
+
+  /* Tamaños (controles, iconos, objetivos, medidas) */
+  --p-size-3: 0.75rem;   --p-size-4: 1rem;      --p-size-5: 1.25rem;  --p-size-6: 1.5rem;
+  --p-size-8: 2rem;      --p-size-10: 2.5rem;   --p-size-11: 2.75rem; --p-size-12: 3rem;
+  --p-measure-45: 45ch;  --p-measure-65: 65ch;  --p-measure-75: 75ch; --p-width-80: 80rem;
+
+  /* Radios */
+  --p-radius-0: 0;        --p-radius-0-5: 0.125rem; --p-radius-1: 0.25rem; --p-radius-2: 0.5rem;
+  --p-radius-3: 0.75rem;  --p-radius-4: 1rem;       --p-radius-6: 1.5rem;  --p-radius-full: 9999px;
+
+  /* Bordes (px intencional: líneas nítidas) */
+  --p-border-1: 1px;  --p-border-2: 2px;
+
+  /* Tipografía */
+  --p-font-family-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --p-font-family-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --p-font-size-n2: 0.75rem;  --p-font-size-n1: 0.875rem; --p-font-size-0: 1rem;   --p-font-size-1: 1.25rem;
+  --p-font-size-2: 1.5rem;    --p-font-size-3: 2rem;      --p-font-size-4: 2.5rem; --p-font-size-5: 3rem;
+  --p-font-size-6: 3.75rem;   --p-font-size-7: 4.75rem;
+  --p-line-height-4: 1rem;    --p-line-height-5: 1.25rem; --p-line-height-6: 1.5rem; --p-line-height-7: 1.75rem;
+  --p-line-height-8: 2rem;    --p-line-height-10: 2.5rem; --p-line-height-12: 3rem;  --p-line-height-14: 3.5rem;
+  --p-line-height-16: 4rem;   --p-line-height-18: 4.5rem; --p-line-height-20: 5rem;  --p-line-height-22: 5.5rem;
+  --p-font-weight-400: 400;   --p-font-weight-500: 500;   --p-font-weight-600: 600;  --p-font-weight-700: 700;
+  --p-tracking-tight: -0.02em; --p-tracking-normal: 0;    --p-tracking-wide: 0.04em;
+
+  /* Color · neutros (placeholder) */
+  --p-color-neutral-0: oklch(1 0 0);       --p-color-neutral-50: oklch(0.985 0 0);
+  --p-color-neutral-100: oklch(0.967 0 0); --p-color-neutral-200: oklch(0.922 0 0);
+  --p-color-neutral-300: oklch(0.87 0 0);  --p-color-neutral-400: oklch(0.708 0 0);
+  --p-color-neutral-500: oklch(0.556 0 0); --p-color-neutral-600: oklch(0.439 0 0);
+  --p-color-neutral-700: oklch(0.371 0 0); --p-color-neutral-800: oklch(0.269 0 0);
+  --p-color-neutral-900: oklch(0.205 0 0); --p-color-neutral-950: oklch(0.145 0 0);
+  --p-color-neutral-1000: oklch(0.1 0 0);
+
+  /* Color · acento (placeholder monocromo). L=0.269 en 600 solo aplica a este placeholder.
+     Acento cromático de marca: 600 en L≈0.45–0.55, 700/800 más oscuros desde ahí.
+     Verificar ≥4.5:1 en action.primary.fg/bg y text.link, ≥3:1 en focus.ring. */
+  --p-color-accent-50: oklch(0.985 0 0);  --p-color-accent-100: oklch(0.967 0 0);
+  --p-color-accent-200: oklch(0.922 0 0); --p-color-accent-300: oklch(0.87 0 0);
+  --p-color-accent-600: oklch(0.269 0 0); --p-color-accent-700: oklch(0.205 0 0);
+  --p-color-accent-800: oklch(0.145 0 0);
+
+  /* Color · estado (placeholder) */
+  --p-color-success-50: oklch(0.97 0.03 150); --p-color-success-200: oklch(0.88 0.08 150); --p-color-success-700: oklch(0.45 0.12 150);
+  --p-color-warning-50: oklch(0.98 0.04 85);  --p-color-warning-200: oklch(0.9 0.1 85);    --p-color-warning-700: oklch(0.47 0.1 65);
+  --p-color-danger-50: oklch(0.97 0.02 25);   --p-color-danger-200: oklch(0.88 0.06 25);   --p-color-danger-700: oklch(0.5 0.19 27);
+  --p-color-info-50: oklch(0.97 0.02 250);    --p-color-info-200: oklch(0.88 0.06 250);    --p-color-info-700: oklch(0.48 0.14 255);
+
+  /* Sombras */
+  --p-shadow-1: 0 1px 2px 0 oklch(0 0 0 / 0.06), 0 1px 1px 0 oklch(0 0 0 / 0.04);
+  --p-shadow-2: 0 4px 8px -2px oklch(0 0 0 / 0.1), 0 2px 4px -2px oklch(0 0 0 / 0.06);
+  --p-shadow-3: 0 16px 32px -8px oklch(0 0 0 / 0.18), 0 4px 8px -4px oklch(0 0 0 / 0.08);
+
+  /* Capas */
+  --p-z-100: 100; --p-z-200: 200; --p-z-300: 300; --p-z-400: 400; --p-z-500: 500;
+}
+
+/* ---------- 2. SEMÁNTICOS · lo único que leen los componentes ---------- */
+:root {
+  color-scheme: light dark;
+
+  /* Espacio · fijos (no dependen de densidad ni viewport) */
+  --space-inset-wrapper: var(--p-space-1);
+  --space-optical-nudge: var(--p-space-0-5);
+  --space-optical-icon-label: var(--p-space-1-5);
+  --space-flow-block: var(--p-space-4);
+  --space-flow-heading-before: var(--p-space-8);
+  --space-flow-heading-after: var(--p-space-2);
+
+  /* Espacio · macro (mobile-first; ver media queries) */
+  --space-page-gutter: var(--p-space-4);
+  --space-gap-section: var(--p-space-12);
+  --space-section-block: var(--p-space-12);
+  --space-hero-block: var(--p-space-16);
+
+  /* Tamaño */
+  --size-target-min: var(--p-size-11);
+  --size-icon-supporting: var(--p-size-4);
+  --size-icon-body: var(--p-size-5);
+  --size-icon-heading: var(--p-size-6);
+  --size-icon-feature: var(--p-size-8);
+  --size-measure-narrow: var(--p-measure-45);
+  --size-measure-body: var(--p-measure-65);
+  --size-measure-max: var(--p-measure-75);
+  --size-content-max: var(--p-width-80);
+
+  /* Radios (perfil default) */
+  --radius-inner: var(--p-radius-1);
+  --radius-control: var(--p-radius-2);
+  --radius-surface-l3: var(--p-radius-3);
+  --radius-surface-l2: var(--p-radius-4);
+  --radius-surface-l1: var(--p-radius-6);
+  --radius-pill: var(--p-radius-full);
+
+  /* Bordes, foco, elevación, capas */
+  --border-width-default: var(--p-border-1);
+  --border-width-strong: var(--p-border-2);
+  --focus-ring-width: var(--p-border-2);
+  --focus-ring-offset: var(--p-space-0-5);
+  --elevation-raised: var(--p-shadow-1);
+  --elevation-floating: var(--p-shadow-2);
+  --elevation-overlay: var(--p-shadow-3);
+  --z-dropdown: var(--p-z-100);
+  --z-sticky: var(--p-z-200);
+  --z-overlay: var(--p-z-300);
+  --z-modal: var(--p-z-400);
+  --z-toast: var(--p-z-500);
+
+  /* Tipografía · familias (slot del proyecto) */
+  --font-sans: var(--p-font-family-sans);
+  --font-display: var(--p-font-family-sans);
+  --font-mono: var(--p-font-family-mono);
+
+  /* Tipografía · roles */
+  --text-caption-size: var(--p-font-size-n2);    --text-caption-line-height: var(--p-line-height-4);    --text-caption-weight: var(--p-font-weight-400);
+  --text-supporting-size: var(--p-font-size-n1); --text-supporting-line-height: var(--p-line-height-5); --text-supporting-weight: var(--p-font-weight-400);
+  --text-label-size: var(--p-font-size-n1);      --text-label-line-height: var(--p-line-height-5);      --text-label-weight: var(--p-font-weight-500);
+  --text-body-size: var(--p-font-size-0);        --text-body-line-height: var(--p-line-height-6);       --text-body-weight: var(--p-font-weight-400);
+  --text-lead-size: var(--p-font-size-1);        --text-lead-line-height: var(--p-line-height-7);       --text-lead-weight: var(--p-font-weight-400);
+  --text-heading-4-size: var(--p-font-size-1);   --text-heading-4-line-height: var(--p-line-height-7);  --text-heading-4-weight: var(--p-font-weight-600);
+  --text-heading-3-size: var(--p-font-size-2);   --text-heading-3-line-height: var(--p-line-height-8);  --text-heading-3-weight: var(--p-font-weight-600);
+  --text-heading-2-size: var(--p-font-size-3);   --text-heading-2-line-height: var(--p-line-height-10); --text-heading-2-weight: var(--p-font-weight-600);
+  --text-heading-1-size: var(--p-font-size-4);   --text-heading-1-line-height: var(--p-line-height-12); --text-heading-1-weight: var(--p-font-weight-600);
+  --text-display-size: var(--p-font-size-5);     --text-display-line-height: var(--p-line-height-14);   --text-display-weight: var(--p-font-weight-700);
+  --text-display-tracking: var(--p-tracking-tight);
+  --text-overline-tracking: var(--p-tracking-wide);
+
+  /* Color · superficies */
+  --color-surface-base: light-dark(var(--p-color-neutral-0), var(--p-color-neutral-950));
+  --color-surface-subtle: light-dark(var(--p-color-neutral-50), var(--p-color-neutral-900));
+  --color-surface-raised: light-dark(var(--p-color-neutral-0), var(--p-color-neutral-900));
+  --color-surface-sunken: light-dark(var(--p-color-neutral-100), var(--p-color-neutral-1000));
+  --color-surface-overlay: light-dark(var(--p-color-neutral-0), var(--p-color-neutral-800));
+  --color-surface-inverse: light-dark(var(--p-color-neutral-900), var(--p-color-neutral-50));
+  --color-surface-hover: light-dark(var(--p-color-neutral-100), var(--p-color-neutral-800));
+  --color-surface-selected: light-dark(var(--p-color-accent-200), color-mix(in oklch, var(--p-color-accent-600) 28%, var(--p-color-neutral-900))); /* verificar ≥4.5:1 del texto encima al cambiar el acento */
+
+  /* Color · texto */
+  --color-text-primary: light-dark(var(--p-color-neutral-950), var(--p-color-neutral-50));
+  --color-text-secondary: light-dark(var(--p-color-neutral-600), var(--p-color-neutral-400));
+  --color-text-disabled: light-dark(var(--p-color-neutral-400), var(--p-color-neutral-600));
+  --color-text-inverse: light-dark(var(--p-color-neutral-50), var(--p-color-neutral-950));
+  --color-text-link: light-dark(var(--p-color-accent-600), var(--p-color-accent-100));
+
+  /* Color · bordes y foco */
+  --color-border-subtle: light-dark(var(--p-color-neutral-200), var(--p-color-neutral-800));
+  --color-border-default: light-dark(var(--p-color-neutral-300), var(--p-color-neutral-700));
+  --color-border-control: var(--p-color-neutral-500);
+  --color-focus-ring: light-dark(var(--p-color-accent-600), var(--p-color-accent-100));
+
+  /* Color · acción primaria */
+  --color-action-primary-bg-default: light-dark(var(--p-color-accent-600), var(--p-color-accent-100));
+  --color-action-primary-bg-hover: light-dark(var(--p-color-accent-700), var(--p-color-accent-200));
+  --color-action-primary-bg-active: light-dark(var(--p-color-accent-800), var(--p-color-accent-300));
+  --color-action-primary-bg-disabled: light-dark(var(--p-color-neutral-200), var(--p-color-neutral-800));
+  --color-action-primary-fg-default: light-dark(var(--p-color-neutral-0), var(--p-color-neutral-950));
+  --color-action-primary-fg-disabled: light-dark(var(--p-color-neutral-400), var(--p-color-neutral-600));
+
+  /* Color · acción secundaria */
+  --color-action-secondary-bg-default: light-dark(var(--p-color-neutral-0), var(--p-color-neutral-900));
+  --color-action-secondary-bg-hover: light-dark(var(--p-color-neutral-100), var(--p-color-neutral-800));
+  --color-action-secondary-bg-active: light-dark(var(--p-color-neutral-200), var(--p-color-neutral-700));
+  --color-action-secondary-border-default: var(--p-color-neutral-500);
+  --color-action-secondary-fg-default: light-dark(var(--p-color-neutral-950), var(--p-color-neutral-50));
+  --color-action-secondary-fg-disabled: light-dark(var(--p-color-neutral-400), var(--p-color-neutral-600));
+
+  /* Color · estado */
+  --color-status-success-fg: light-dark(var(--p-color-success-700), var(--p-color-success-200));
+  --color-status-success-bg: light-dark(var(--p-color-success-50), color-mix(in oklch, var(--p-color-success-700) 24%, var(--p-color-neutral-950)));
+  --color-status-success-border: light-dark(var(--p-color-success-200), var(--p-color-success-700));
+  --color-status-warning-fg: light-dark(var(--p-color-warning-700), var(--p-color-warning-200));
+  --color-status-warning-bg: light-dark(var(--p-color-warning-50), color-mix(in oklch, var(--p-color-warning-700) 24%, var(--p-color-neutral-950)));
+  --color-status-warning-border: light-dark(var(--p-color-warning-200), var(--p-color-warning-700));
+  --color-status-danger-fg: light-dark(var(--p-color-danger-700), var(--p-color-danger-200));
+  --color-status-danger-bg: light-dark(var(--p-color-danger-50), color-mix(in oklch, var(--p-color-danger-700) 24%, var(--p-color-neutral-950)));
+  --color-status-danger-border: light-dark(var(--p-color-danger-200), var(--p-color-danger-700));
+  --color-status-info-fg: light-dark(var(--p-color-info-700), var(--p-color-info-200));
+  --color-status-info-bg: light-dark(var(--p-color-info-50), color-mix(in oklch, var(--p-color-info-700) 24%, var(--p-color-neutral-950)));
+  --color-status-info-border: light-dark(var(--p-color-info-200), var(--p-color-info-700));
+}
+
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"]  { color-scheme: dark; }
+
+/* ---------- 3. DENSIDAD (aplicable a cualquier subárbol) ---------- */
+:root, [data-density="comfortable"] {
+  --space-gap-coupled: var(--p-space-1);
+  --space-gap-intra: var(--p-space-2);
+  --space-gap-related: var(--p-space-4);
+  --space-gap-group: var(--p-space-8);
+  --space-inset-control-y: var(--p-space-2);
+  --space-inset-control-x: var(--p-space-3);
+  --space-inset-cell-y: var(--p-space-2);
+  --space-inset-cell-x: var(--p-space-3);
+  --space-inset-surface-l1: var(--p-space-6);
+  --space-inset-surface-l2: var(--p-space-4);
+  --space-inset-surface-l3: var(--p-space-3);
+  --size-control-height: var(--p-size-10);
+}
+[data-density="compact"] {
+  --space-gap-coupled: var(--p-space-0-5);
+  --space-gap-intra: var(--p-space-1);
+  --space-gap-related: var(--p-space-2);
+  --space-gap-group: var(--p-space-4);
+  --space-inset-control-y: var(--p-space-1);
+  --space-inset-control-x: var(--p-space-2);
+  --space-inset-cell-y: var(--p-space-1);
+  --space-inset-cell-x: var(--p-space-2);
+  --space-inset-surface-l1: var(--p-space-4);
+  --space-inset-surface-l2: var(--p-space-3);
+  --space-inset-surface-l3: var(--p-space-2);
+  --size-control-height: var(--p-size-8);
+}
+[data-density="spacious"] {
+  --space-gap-coupled: var(--p-space-1);
+  --space-gap-intra: var(--p-space-2);
+  --space-gap-related: var(--p-space-6);
+  --space-gap-group: var(--p-space-12);
+  --space-inset-control-y: var(--p-space-3);
+  --space-inset-control-x: var(--p-space-4);
+  --space-inset-cell-y: var(--p-space-3);
+  --space-inset-cell-x: var(--p-space-4);
+  --space-inset-surface-l1: var(--p-space-8);
+  --space-inset-surface-l2: var(--p-space-6);
+  --space-inset-surface-l3: var(--p-space-4);
+  --size-control-height: var(--p-size-12);
+  --space-gap-section: var(--p-space-20); /* excepción macro: 80/48 = 1.67× (con encabezado/divisor) */
+}
+@media (pointer: coarse) {
+  [data-density="compact"] {
+    --space-inset-control-y: var(--p-space-2);
+    --space-inset-control-x: var(--p-space-3);
+    --size-control-height: var(--p-size-11);
+  }
+}
+
+/* ---------- 4. RESPONSIVE (solo macro + títulos grandes) ---------- */
+@media (min-width: 48rem) {
+  :root {
+    --space-page-gutter: var(--p-space-6);
+    --space-gap-section: var(--p-space-16);
+    --space-section-block: var(--p-space-16);
+    --space-hero-block: var(--p-space-24);
+    --text-heading-1-size: var(--p-font-size-5);  --text-heading-1-line-height: var(--p-line-height-14);
+    --text-display-size: var(--p-font-size-6);    --text-display-line-height: var(--p-line-height-18);
+  }
+  /* Después de :root para ganar por cascada si data-density está en <html> */
+  [data-density="spacious"] { --space-gap-section: var(--p-space-24); /* 96/48 = 2× */ }
+}
+@media (min-width: 64rem) {
+  :root {
+    --space-page-gutter: var(--p-space-8);
+    --space-section-block: var(--p-space-24);
+    --space-hero-block: var(--p-space-32);
+    --text-display-size: var(--p-font-size-7);    --text-display-line-height: var(--p-line-height-22);
+  }
+}
+
+/* ---------- 5. BASE MÍNIMA ---------- */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

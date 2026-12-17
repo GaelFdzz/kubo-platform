@@ -1,0 +1,20 @@
+{
+  "name": "kubo-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "KUBO - plataforma de estudio colaborativo",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "vite": "^8.4.4"
+  }
+}
